@@ -129,8 +129,6 @@ body::after {
 .stage { position: relative; height: 100vh; height: 100svh; overflow: clip; }
 .opener .stage { display: grid; place-items: center; }
 .op-meta { position: absolute; top: 22px; left: var(--gut); right: 70px; display: flex; flex-wrap: wrap; gap: 6px 18px; opacity: .75; }
-.op-title { font-family: var(--display); font-weight: 200; font-variation-settings: 'wdth' 125; font-size: clamp(2rem, 9vw, 7rem); line-height: 1.02; letter-spacing: .06em; text-transform: uppercase; text-align: center; padding-inline: var(--gut); }
-.op-hz { display: none; }
 .op-tag { position: absolute; left: var(--gut); bottom: 12svh; max-width: 30ch; font-style: italic; font-weight: 300; font-size: clamp(1.25rem, 2.4vw, 2.1rem); line-height: 1.2; }
 
 .body { padding-block: clamp(80px, 14vh, 170px) clamp(56px, 8vh, 96px); }
@@ -213,8 +211,181 @@ body::after {
 .fx-on .scene { position: relative; height: var(--len); }
 .fx-on .scene > .stage { position: sticky; top: 0; }
 .fx-on [data-fx] { will-change: transform; }
-.fx-on .op-title { position: absolute; left: 50%; top: 50%; translate: -50% -50%; white-space: nowrap; padding: 0; font-size: min(24svh, calc(104vw / var(--ch, 10))); }
-.fx-on .op-hz { display: block; position: absolute; left: 0; right: 0; top: calc(50% + min(15svh, 9vw)); height: 1px; background: currentColor; opacity: .35; }
+
+/* ==========================================================================
+   Film titles. Every film has its own title card, built from one idea in the film.
+   app.js hands each opener its scroll progress as --p (0 to 1). A layer marked .sc follows it by running its
+   keyframes paused with a negative delay: a keyframe at 30% is what shows 30% of the way through the opener.
+   Layers marked .amb move on their own (wind, snow, rain) and stop when motion is off.
+   Inside .op-card 1em is 1% of the widest 16:9 box that fits the screen, and the art hangs off the middle of
+   the screen, so a card keeps its shape on a phone held upright.
+   ========================================================================== */
+.opener { --p: .62; }
+.op-meta, .op-tag { z-index: 2; }
+.op-card { position: absolute; inset: 0; overflow: clip; isolation: isolate; font-size: min(1vw, 1.7778svh); background: var(--bg); }
+.op-art { position: absolute; inset: 0; pointer-events: none; }
+.op-art > * { position: absolute; display: block; }
+.op-card svg { overflow: visible; }
+.op-title { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-family: var(--display); font-variation-settings: 'wdth' var(--wd, 125); font-weight: 200; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+.op-title span { display: inline-block; }
+.op-title .colon { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sc, .op-title[data-letters] span, .ch-flats .roll::before, .ch-web .op-title::after { animation: 1s linear both paused; animation-delay: calc((var(--p) - var(--d, 0)) * -1s); }
+@keyframes t-fade { 0% { opacity: 0; } 10%, 100% { opacity: 1; } }
+@keyframes t-in { 0% { opacity: 0; filter: blur(.06em); } 14%, 100% { opacity: 1; filter: blur(0); } }
+
+/* 01 Un 32 août sur terre: the date that cannot exist. The 31st rolls over to the 32nd above a salt flat. */
+.ch-flats .op-card { --hz: calc(42% + 21em); background: linear-gradient(#dde8ee 0, #eef1f2 calc(var(--hz) - 9em), #fcfdfc calc(var(--hz) - 3px), #d9dfdf var(--hz), #eef1f2 calc(var(--hz) + 19em)); }
+.ch-flats .op-title { top: 42%; display: grid; justify-items: start; row-gap: 1.4em; font-size: 1em; }
+.ch-flats :is(.w1, .w2) { font-weight: 300; font-size: max(3em, 12px); letter-spacing: .5em; animation-name: t-fade; }
+.ch-flats .w2 { justify-self: end; margin-right: -.5em; --d: .38; }
+.ch-flats .num { display: flex; font-weight: 100; font-size: 34em; line-height: .8; animation-name: t-fade; --d: .02; }
+.ch-flats .roll { position: relative; overflow: clip; }
+.ch-flats .roll b { display: block; font-weight: inherit; animation-name: roll-in; --d: 0; }
+.ch-flats .roll::before { content: '1'; position: absolute; inset: 0; text-align: center; animation-name: roll-out; --d: 0; }
+.ch-flats .op-days { position: absolute; right: max(var(--gut), 50% - 46em); top: calc(var(--hz) + 2.2em); display: flex; gap: max(3em, 16px); margin: 0; font-size: 1em; line-height: 1; animation-name: t-fade; }
+.ch-flats .op-days > * { font-size: max(1.4em, 10px); }
+.ch-flats .op-days i { font-style: normal; opacity: .45; }
+.ch-flats .op-days b { font-weight: 500; color: var(--acc); animation-name: day; }
+@keyframes roll-in { 0%, 12% { transform: translateY(125%); } 40%, 100% { transform: none; } }
+@keyframes roll-out { 0%, 12% { transform: none; } 40%, 100% { transform: translateY(-125%); } }
+@keyframes day { 0%, 36% { opacity: .2; } 42%, 100% { opacity: 1; } }
+
+/* 02 Maelström: the letters come round a whirlpool and straighten out into the word. */
+.ch-whirl .op-card { background: radial-gradient(30em 30em at 50% 50%, #020b0f, #0000 72%), var(--bg); }
+.ch-whirl .rings { left: 50%; top: 50%; width: 140em; height: 140em; margin: -70em 0 0 -70em; animation-name: w-turn; }
+.ch-whirl .rings circle { fill: none; stroke: var(--acc); stroke-width: .14; opacity: .6; }
+.ch-whirl .rings .amb { animation: spin 140s linear infinite; }
+.ch-whirl .op-title { font-size: 9em; letter-spacing: .1em; padding-left: .1em; --R: 1.9em; }
+.ch-whirl .op-title span {
+  --kl: clamp(0, (var(--p) - .03) / .45, 1); --q: calc((1 - var(--kl)) * (1 - var(--kl)));
+  --th: calc(var(--q) * ((var(--i) - 4) * 40deg + 320deg));
+  transform: translate(calc(var(--q) * (sin(var(--th)) * var(--R) - (var(--i) - 4) * .88em)), calc(var(--q) * cos(var(--th)) * -1 * var(--R))) rotate(var(--th));
+  opacity: clamp(0, var(--p) / .08, 1);
+}
+@keyframes w-turn { 0% { rotate: -220deg; opacity: 1; } 50%, 100% { rotate: 0deg; opacity: .45; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 03 Polytechnique: nothing moves but the snow. Fourteen marks come up under the word, one at a time. */
+.ch-sixth .op-title { top: 47%; font-size: 6.4em; letter-spacing: .16em; padding-left: .16em; animation-name: plain-in; }
+.ch-sixth .op-marks { position: absolute; left: 50%; top: calc(47% + 7em); translate: -50% 0; display: flex; gap: 1.8em; margin: 0; }
+.ch-sixth .op-marks i { width: max(1px, .12em); height: 3.4em; background: var(--fg); opacity: calc(clamp(0, (var(--p) - .08) / .1, 1) * clamp(.14, (var(--p) - .2 - var(--i) * .02) / .015, .85)); }
+.ch-sixth .snow { inset: 0; --r: max(1px, .11em); --h: 37em; opacity: .55; background-size: 31em var(--h); animation: snow 19s linear infinite;
+  background-image: radial-gradient(circle at 18% 22%, #fff 0 var(--r), #0000 calc(var(--r) + .6px)), radial-gradient(circle at 72% 9%, #fff 0 var(--r), #0000 calc(var(--r) + .6px)), radial-gradient(circle at 44% 61%, #fff 0 var(--r), #0000 calc(var(--r) + .6px)), radial-gradient(circle at 88% 78%, #fff 0 var(--r), #0000 calc(var(--r) + .6px)), radial-gradient(circle at 8% 84%, #fff 0 var(--r), #0000 calc(var(--r) + .6px)); }
+.ch-sixth .snow.far { --r: max(.7px, .07em); --h: 23em; opacity: .3; background-size: 19em var(--h); animation-duration: 31s; }
+@keyframes plain-in { 0%, 3% { opacity: 0; } 22%, 100% { opacity: 1; } }
+@keyframes snow { to { background-position: 0 var(--h); } }
+
+/* 04 Incendies: the word catches fire from below. Then three dots. */
+.ch-one .op-card { background: radial-gradient(90em 50% at 50% 104%, #e2572b44, #0000 70%), var(--bg); }
+.ch-one .op-lock { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.ch-one .op-title { position: static; translate: none; --wd: 100; font-weight: 700; font-size: 12.4em; line-height: .8; letter-spacing: .03em; padding: .03em 0; color: transparent; animation-name: burn;
+  background: linear-gradient(0deg, #e2572b 0%, #f29a45 9%, #f3e6d6 24%, #f3e6d6 33.4%, #a83c16 40%, #3a1a0e 48%, #2a140c 100%) 0 100% / 100% 300%; -webkit-background-clip: text; background-clip: text; }
+.ch-one .op-dots { position: absolute; left: calc(100% + 1.6em); top: 50%; translate: 0 -50%; display: grid; gap: .9em; margin: 0; }
+.ch-one .op-dots i { width: .95em; height: .95em; border-radius: 50%; background: var(--acc); opacity: clamp(0, (var(--p) - .4 - var(--i) * .04) / .03, 1); }
+.ch-one .smoke { inset: 0 0 50% 0; background: radial-gradient(30em 12em at 40% 100%, #f3e6d622, #0000), radial-gradient(26em 14em at 63% 100%, #f3e6d618, #0000); filter: blur(1.5em); animation: smoke 7s ease-in-out infinite alternate; }
+@keyframes burn { 0%, 5% { background-position: 0 0; filter: drop-shadow(0 0 0 #e2572b00); } 45%, 100% { background-position: 0 100%; filter: drop-shadow(0 .06em .13em #e2572b77); } }
+@keyframes smoke { to { transform: translateY(-4em) scaleX(1.12); opacity: .6; } }
+
+/* 05 Prisoners: the word is a maze. A torch goes over it in the rain, then the light comes on. */
+.ch-maze .op-title {
+  --wd: 88; font-weight: 800; font-size: 15em; line-height: .8; letter-spacing: .02em; padding: .04em 0; color: transparent; -webkit-text-stroke: max(1px, .01em) #dfe4e6b0;
+  background: url(assets/title-maze.svg) 50% 50% / 100% 100%, linear-gradient(#dfe4e624, #dfe4e624); -webkit-background-clip: text; background-clip: text;
+  --k1: clamp(0, (var(--p) - .03) / .3, 1); --k2: clamp(0, (var(--p) - .33) / .17, 1); --tr: calc(1.3em + var(--k2) * var(--k2) * 12em);
+  -webkit-mask-image: radial-gradient(circle at calc(var(--k1) * 112% - 12%) 50%, #000 calc(var(--tr) * .55), #0000 var(--tr)); mask-image: radial-gradient(circle at calc(var(--k1) * 112% - 12%) 50%, #000 calc(var(--tr) * .55), #0000 var(--tr));
+}
+.ch-maze .rain { inset: -12%; rotate: 8deg; --w: max(1px, .06em); background-size: 41em 26em; animation: rain .8s linear infinite;
+  background-image: radial-gradient(var(--w) 3em at 12% 18%, #dfe4e63a, #0000), radial-gradient(var(--w) 2.4em at 37% 64%, #dfe4e630, #0000), radial-gradient(var(--w) 3.4em at 58% 30%, #dfe4e63a, #0000), radial-gradient(var(--w) 2.6em at 81% 82%, #dfe4e62c, #0000), radial-gradient(var(--w) 3em at 93% 46%, #dfe4e634, #0000); }
+@keyframes rain { to { background-position: 0 26em; } }
+
+/* 06 Enemy: one word becomes two, under the threads of a web. */
+.ch-web .op-card { background: radial-gradient(120em 90% at 50% 122%, #d9b92e48, #0000 62%), var(--bg); }
+.ch-web .threads { left: 50%; top: 0; width: 100em; height: calc(50% - 5.4em); margin-left: -50em; }
+.ch-web .threads line { stroke: var(--fg); stroke-width: .12; opacity: .32; stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, (var(--p) - var(--i) * .015) / .16, 1)); }
+.ch-web .op-title { font-weight: 600; font-size: 15em; letter-spacing: .06em; padding-left: .06em; animation-name: t-in; --d: .1; }
+.ch-web .op-title::after { content: attr(data-t); position: absolute; inset: 0; padding-left: inherit; color: transparent; -webkit-text-stroke: max(1px, .009em) var(--acc); animation-name: split; --d: 0; }
+@keyframes split { 0%, 24% { transform: none; opacity: 0; } 26% { transform: none; opacity: 1; } 50%, 100% { transform: translate(.19em, .1em); opacity: 1; } }
+
+/* 07 Sicario: the word comes up over a ridge at dusk, one black letter after another. */
+.ch-border .op-card { --hz: calc(50% + 7em); background: linear-gradient(#0000 var(--hz), #0c0a08 var(--hz)), radial-gradient(56em 13em at 50% var(--hz), #ffe7a8b0, #0000 70%), linear-gradient(#0c0a08 0, #24120a calc(var(--hz) - 22em), #7c3a12 calc(var(--hz) - 10em), #e3a23a calc(var(--hz) - 2.5em), #f6d58c var(--hz)); }
+.ch-border .op-title { left: 0; right: 0; top: auto; bottom: calc(50% - .3043em); translate: none; height: .78em; overflow: clip; display: flex; justify-content: center; align-items: flex-end; gap: .055em; --wd: 62; font-weight: 800; font-size: 23em; line-height: .7; color: #0c0a08; }
+.ch-border .op-title span { animation-name: rise; --d: calc(var(--i) * .03); }
+.ch-border .dark { inset: 0; background: #0c0a08; animation-name: dawn; }
+@keyframes rise { 0%, 5% { transform: translateY(106%); animation-timing-function: cubic-bezier(.2, .8, .2, 1); } 30%, 100% { transform: none; } }
+@keyframes dawn { 0% { opacity: .9; } 32%, 100% { opacity: 0; } }
+
+/* 08 Arrival: a ring of ink is drawn round the word, and the letters come out of the mist from the middle. */
+.ch-shell .op-card { background: radial-gradient(90em 40em at 50% 45%, #f3f5f4, #d6dbda 70%, #c2c9c8); }
+.ch-shell .ring { left: 50%; top: 50%; width: 50em; height: 50em; margin: -25em 0 0 -25em; --k: clamp(0, (var(--p) - .02) / .42, 1);
+  -webkit-mask-image: conic-gradient(from -12deg, #000 calc(var(--k) * 380deg - 14deg), #0000 calc(var(--k) * 380deg)); mask-image: conic-gradient(from -12deg, #000 calc(var(--k) * 380deg - 14deg), #0000 calc(var(--k) * 380deg)); }
+.ch-shell .ring svg { display: block; width: 100%; height: 100%; will-change: transform; }
+.ch-shell .ring circle { fill: none; stroke: #15181a; }
+.ch-shell .r1 { stroke-width: 2.9; }
+.ch-shell .r2 { stroke-width: 8; stroke-linecap: round; stroke-dasharray: .04 .11 .02 .2 .07 .09 .03 .14 .05 .25; }
+.ch-shell .r3 { stroke-width: 1.9; stroke-linecap: round; stroke-dasharray: .006 .12 .004 .19 .008 .07 .005 .23 .006 .361; }
+.ch-shell .op-title { font-size: 12.4em; letter-spacing: .1em; padding-left: .1em; color: #fff; mix-blend-mode: difference; }
+.ch-shell .op-title span { --o: max(var(--i) - 3, 3 - var(--i)); --k: clamp(0, (var(--p) - .1 - var(--o) * .05) / .14, 1); opacity: var(--k); filter: blur(calc((1 - var(--k)) * .08em)); }
+
+/* 09 Blade Runner 2049: a sign that takes a few tries to come on. */
+.ch-baseline .op-card { background: radial-gradient(110em 80% at 50% 118%, #ff8a1f88, #7a3a0c44 42%, #0000 74%), var(--bg); }
+.ch-baseline .op-title { display: grid; justify-items: center; row-gap: 1.6em; font-size: 1em; }
+.ch-baseline .l1 { font-weight: 300; font-size: max(2.7em, 11px); letter-spacing: .7em; padding-left: .7em; animation-name: t-in; --d: .3; }
+.ch-baseline .l2 { position: relative; font-weight: 100; font-size: 27em; line-height: .78; letter-spacing: .02em; color: #ffe3bd; text-shadow: 0 0 .02em #ff8a1f, 0 0 .075em #ff8a1f, 0 0 .19em #ff5a00aa; animation-name: neon; animation-timing-function: step-end; }
+.ch-baseline .l2::before, .ch-baseline .l2::after { content: attr(data-t); position: absolute; inset: 0; text-shadow: none; mix-blend-mode: screen; }
+.ch-baseline .l2::before { color: #28e0ffaa; clip-path: inset(18% 0 58% 0); transform: translateX(-.026em); animation: gl1 3.7s step-end infinite; }
+.ch-baseline .l2::after { color: #ff2fb3aa; clip-path: inset(62% 0 14% 0); transform: translateX(.033em); animation: gl2 4.3s step-end infinite; }
+.ch-baseline .scan { inset: 0; overflow: clip; background: repeating-linear-gradient(#0000 0 2px, #0a0d1238 2px 3px); }
+.ch-baseline .scan::after { content: ''; position: absolute; left: 0; right: 0; top: -9%; height: 9%; background: linear-gradient(#0000, #ffffff0d, #0000); animation: sweep 5.5s linear infinite; }
+@keyframes neon { 0% { opacity: 0; } 5% { opacity: 1; } 7% { opacity: 0; } 12% { opacity: 1; } 15% { opacity: .3; } 20% { opacity: 1; } 28% { opacity: .6; } 32%, 100% { opacity: 1; } }
+@keyframes gl1 { 0%, 86%, 100% { transform: translateX(-.026em); } 88% { transform: translateX(-.1em); clip-path: inset(40% 0 44% 0); } 92% { transform: translateX(.02em); } }
+@keyframes gl2 { 0%, 70%, 100% { transform: translateX(.033em); } 72% { transform: translateX(.11em); clip-path: inset(8% 0 78% 0); } 76% { transform: translateX(-.02em); } }
+@keyframes sweep { to { transform: translateY(1212%); } }
+
+/* 10 to 12, the three Dune films: one thin word, and a dune in front of it. */
+.op-card .crest { left: 0; width: 100%; height: 6em; top: calc(50% + var(--cy)); }
+.op-card .crest path { fill: var(--c1); }
+.op-card .crest .edge { fill: none; stroke: var(--edge); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.op-card .sand { left: 0; right: 0; bottom: 0; top: calc(50% + var(--cy) + 6em - 1px); background: linear-gradient(var(--c1), var(--c2)); }
+:is(.ch-ride, .ch-messiah) .op-title { top: calc(50% + 1.5em); display: grid; justify-items: center; row-gap: 1.6em; font-size: 1em; }
+:is(.ch-ride, .ch-messiah) .l2 { font-size: 19em; line-height: .8; letter-spacing: .12em; padding-left: .12em; }
+:is(.ch-ride, .ch-messiah) .l1 { font-weight: 300; font-size: max(2.6em, 11px); letter-spacing: .7em; padding-left: .7em; animation-name: t-in; --d: .36; }
+
+/* 10 Dune: the sun comes up and the wind takes the sand off the word. */
+.ch-arrakis .op-card { --cy: 2.4em; --c1: #ad7a3d; --c2: #2b1c0f; --edge: #fbe6b8; background: linear-gradient(#8f6230 0, #c99350 calc(50% - 12em), #edd2a0 calc(50% + 4em), #f3ddb2 100%); }
+.ch-arrakis .sun { left: 50%; top: 50%; width: 20em; height: 20em; margin: -14em 0 0 -10em; border-radius: 50%; background: radial-gradient(circle closest-side, #fffaf0 0 74%, #fff3d600 100%); animation-name: sunup; }
+.ch-arrakis .op-title { translate: -50% -56%; font-size: 19em; letter-spacing: .12em; padding-left: .12em; color: #22170c; animation-name: sandoff;
+  -webkit-mask: linear-gradient(90deg, #000 45%, #0000 55%) 0 0 / 250% 100%; mask: linear-gradient(90deg, #000 45%, #0000 55%) 0 0 / 250% 100%; }
+.ch-arrakis .wind { left: 0; right: 0; top: calc(50% - 12em); height: 20em; --s: max(1px, .17em); background-size: 60em 100%; animation: wind 2.6s linear infinite;
+  background-image: radial-gradient(5em var(--s) at 12% 22%, #fff6deb0, #0000), radial-gradient(7em var(--s) at 46% 48%, #fff6de90, #0000), radial-gradient(4em var(--s) at 78% 30%, #fff6deb0, #0000), radial-gradient(6em var(--s) at 30% 78%, #fff6de80, #0000), radial-gradient(5em var(--s) at 90% 66%, #fff6de90, #0000); }
+@keyframes sunup { 0% { transform: translateY(12em); opacity: .4; } 44%, 100% { transform: none; opacity: 1; } }
+@keyframes sandoff { 0%, 4% { -webkit-mask-position: 100% 0; mask-position: 100% 0; letter-spacing: .3em; } 44%, 100% { -webkit-mask-position: 0 0; mask-position: 0 0; letter-spacing: .12em; } }
+@keyframes wind { to { background-position: 60em 0; } }
+
+/* 11 Dune: Part Two: the moon goes over the sun, and something moves under the sand. */
+.ch-ride .op-card { --cy: 15em; --c1: #17120f; --c2: #060505; --edge: #c8552b88; background: radial-gradient(60em 36em at 50% calc(50% - 2em), #2a1410, #0000 70%), var(--bg); }
+.ch-ride .sun { left: 50%; top: 50%; width: 24em; height: 24em; margin: -13.5em 0 0 -12em; border-radius: 50%; background: radial-gradient(circle closest-side, #ffe9c4 0 78%, #f08a3c 81%, #c8552b88 87%, #c8552b22 94%, #0000 100%); }
+.ch-ride .moon { left: 50%; top: 50%; width: 18.2em; height: 18.2em; margin: -10.6em 0 0 -9.1em; border-radius: 50%; background: var(--bg); animation-name: eclipse; }
+.ch-ride .l2 { animation-name: t-in; --d: .14; }
+.ch-ride .worm { left: 0; top: calc(50% + var(--cy) - 1.2em); width: 18em; height: 6em; border-radius: 50%; background: var(--c1); border-top: 1px solid var(--edge); transform: translateX(calc(6em + var(--p) * 64em)); }
+.ch-ride .worm::after { content: ''; position: absolute; left: 50%; top: -.9em; width: max(1px, .1em); height: .9em; background: var(--fg); }
+@keyframes eclipse { 0%, 3% { transform: translate(-19em, -5em); } 44%, 100% { transform: none; } }
+
+/* 12 Dune: Part Three: a light too bright to look at, and after it the word is seen in lines. */
+.ch-messiah .op-card { --cy: 13em; --c1: #0d141b; --c2: #05080b; --edge: #4f86e077; background: radial-gradient(circle at calc(50% + 30em) calc(50% - 17em), #cfd8e6 0 1em, #0000 1.1em), radial-gradient(circle at calc(50% + 35.5em) calc(50% - 13.5em), #8fa3c2 0 .6em, #0000 .68em), radial-gradient(70em 40em at 50% calc(50% + 6em), #12233a, #0000 70%), var(--bg); }
+.ch-messiah .l2 { -webkit-text-stroke: max(1px, .008em) #e9e6dc; animation-name: blind; }
+.ch-messiah .flash { inset: 0; background: #e8eeff; animation-name: flash; }
+@keyframes blind { 0%, 3% { opacity: 0; color: #e9e6dc; -webkit-text-stroke-color: #e9e6dc; font-weight: 200; } 12%, 24% { opacity: 1; color: #e9e6dc; -webkit-text-stroke-color: #e9e6dc; font-weight: 200; } 30%, 100% { opacity: 1; color: #e9e6dc00; -webkit-text-stroke-color: #8fb6ff; font-weight: 500; filter: drop-shadow(0 0 .05em #4f86e0); } }
+@keyframes flash { 0%, 21% { opacity: 0; } 25% { opacity: .9; } 42%, 100% { opacity: 0; } }
+
+/* Without motion every card stands at its finished picture and nothing loops. */
+html:not(.fx-on) .amb, html:not(.fx-on) .amb::after, html:not(.fx-on) .ch-baseline .l2::before, html:not(.fx-on) .ch-baseline .l2::after { animation: none; }
+@media (max-width: 860px) {
+  .ch-maze .op-title { background-size: 200% 200%, auto; }
+  .ch-whirl .op-title { --R: 2.6em; }
+  .ch-maze .op-title { font-size: 13.2em; }
+  .ch-sixth .op-title { font-size: 5.8em; }
+  .ch-flats .op-days { right: 46px; }
+  .ch-arrakis .op-title, :is(.ch-ride, .ch-messiah) .l2 { font-size: 16.4em; }
+}
 
 /* cover */
 .fx-on .cover .stage { display: grid; place-items: center; padding: 0; height: 100svh; }
@@ -299,8 +470,6 @@ html:not(.fx-on) .quiet .stage { height: auto; padding-block: 18vh; }
   .frame { width: calc(var(--gw, .5) * 92vw); }
   .fx-on .ev { align-content: start; padding-top: 14svh; gap: 14px; }
   .fx-on .ev-f { order: 3; }
-  .fx-on .op-title { white-space: normal; width: 100%; box-sizing: border-box; padding-inline: var(--gut); font-size: clamp(2rem, 11vw, 4.6rem); }
-  .fx-on .op-hz { display: none; }
   .fx-on .cover-word { top: 31svh; }
   .fx-on .cover-ph { right: 50%; translate: 50% 0; bottom: 24svh; height: 30svh; }
   .fx-on .cover-ph img { height: calc(30svh - 28px); }

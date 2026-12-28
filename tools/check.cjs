@@ -6,7 +6,8 @@
 // It opens the page three ways (1440 wide, a 390-wide phone, and 1440 wide with reduced motion), scrolls from top
 // to bottom, and fails if it finds: a page error, a file that did not load, a request to a host other than the two
 // font hosts, sideways scrolling, a broken picture, a scene that is not registered or that threw, a chapter whose
-// numbers are missing, or release notes that do not match the version. --shots also saves one picture per section
+// numbers are missing, a film title that is missing or wider than the screen, or release notes that do not match
+// the version. --shots also saves one picture per section
 // in dev/shots/ (dev/ is not in the repo).
 const fs = require('fs');
 const path = require('path');
@@ -44,6 +45,18 @@ const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
       await page.waitForTimeout(shots ? 900 : 250);
       if (shots) await page.screenshot({ path: path.join(out, `page-${tag}-${id}.png`) });
     }
+    // Every film title must be there and fit across the screen once its opener has finished drawing.
+    const cut = await page.evaluate(async () => {
+      const out = [];
+      for (const op of document.querySelectorAll('.chapter .opener')) {
+        scrollTo(0, op.getBoundingClientRect().top + scrollY + .6 * Math.max(0, op.offsetHeight - innerHeight));
+        await new Promise((res) => setTimeout(res, 300));
+        const b = op.querySelector('.op-title')?.getBoundingClientRect();
+        if (!b || b.width < 40 || b.left < 0 || b.right > innerWidth) out.push(`${op.closest('.chapter').id}${b ? ` (${Math.round(b.left)} to ${Math.round(b.right)} of ${innerWidth})` : ' (no title)'}`);
+      }
+      return out;
+    });
+    cut.forEach((s) => bad(`film title missing or wider than the screen: ${s}`));
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     await page.waitForTimeout(500);
     const r = await page.evaluate(() => {

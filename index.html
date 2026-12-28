@@ -25,6 +25,15 @@
 </dialog>
 <dialog class="notes" id="notes" aria-label="What is new"></dialog>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="ink" x="-30%" y="-30%" width="160%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency=".036" numOctaves="3" seed="11" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="1.1" result="b"/>
+    <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 14 -5"/>
+  </filter>
+</svg>
+
 <main>
 
 
@@ -104,8 +113,10 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>01</span><span>1998</span><span>88 min</span><span>In French</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Un 32 août sur terre</h2>
-      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <div class="op-card" data-fx="o 1 0 .84 .97">
+        <h2 class="op-title" aria-label="Un 32 août sur terre"><span class="w1 sc">Un</span> <span class="num sc">3<span class="roll"><b class="sc">2</b></span></span> <span class="w2 sc">août sur terre</span></h2>
+        <p class="op-days mono sc" aria-hidden="true"><i>28</i><i>29</i><i>30</i><i>31</i><b class="sc">32</b></p>
+      </div>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">The day after the 31st of August.</p>
     </div>
   </div>
@@ -139,8 +150,10 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>02</span><span>2000</span><span>88 min</span><span>In French</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Maelström</h2>
-      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <div class="op-card" data-fx="o 1 0 .84 .97">
+        <div class="op-art" aria-hidden="true"><svg class="rings sc" viewBox="-70 -70 140 140"><g class="amb"><circle r="8" pathLength="1" stroke-dasharray=".3 .1 .25 .35" transform="rotate(20)"/><circle r="14" pathLength="1" stroke-dasharray=".22 .08 .3 .12 .18 .1" transform="rotate(150)"/><circle r="21" pathLength="1" stroke-dasharray=".4 .12 .2 .28" transform="rotate(260)"/><circle r="28" pathLength="1" stroke-dasharray=".16 .06 .3 .1 .26 .12" transform="rotate(70)"/><circle r="36" pathLength="1" stroke-dasharray=".34 .14 .22 .3" transform="rotate(200)"/><circle r="44" pathLength="1" stroke-dasharray=".2 .08 .28 .1 .22 .12" transform="rotate(330)"/><circle r="52" pathLength="1" stroke-dasharray=".3 .2 .24 .26" transform="rotate(110)"/><circle r="61" pathLength="1" stroke-dasharray=".26 .1 .3 .34" transform="rotate(240)"/></g></svg></div>
+        <h2 class="op-title" data-letters>Maelström</h2>
+      </div>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Told by a fish that is about to be cut up.</p>
     </div>
   </div>
@@ -195,8 +208,11 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>03</span><span>2009</span><span>77 min</span><span>Black and white</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Polytechnique</h2>
-      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <div class="op-card" data-fx="o 1 0 .84 .97">
+        <div class="op-art" aria-hidden="true"><i class="snow amb"></i><i class="snow far amb"></i></div>
+        <h2 class="op-title sc">Polytechnique</h2>
+        <p class="op-marks" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i></p>
+      </div>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Montréal, 6 December 1989.</p>
     </div>
   </div>
@@ -230,8 +246,10 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>04</span><span>2010</span><span>131 min</span><span>In French and Arabic</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Incendies</h2>
-      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <div class="op-card" data-fx="o 1 0 .84 .97">
+        <div class="op-art" aria-hidden="true"><i class="smoke amb"></i></div>
+        <div class="op-lock"><h2 class="op-title sc">Incendies</h2><p class="op-dots" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></p></div>
+      </div>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">One plus one. Can it make one?</p>
     </div>
   </div>
@@ -267,8 +285,10 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>05</span><span>2013</span><span>153 min</span><span>In English</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Prisoners</h2>
-      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <div class="op-card" data-fx="o 1 0 .84 .97">
+        <div class="op-art" aria-hidden="true"><i class="rain amb"></i></div>
+        <h2 class="op-title">Prisoners</h2>
+      </div>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Two girls go missing on Thanksgiving.</p>
     </div>
   </div>
@@ -303,8 +323,10 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>06</span><span>2013</span><span>90 min</span><span>In English</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Enemy</h2>
-      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <div class="op-card" data-fx="o 1 0 .84 .97">
+        <div class="op-art" aria-hidden="true"><svg class="threads" viewBox="0 0 100 100" preserveAspectRatio="none"><line style="--i:0" pathLength="1" x1="12" y1="0" x2="24.2" y2="100"/><line style="--i:1" pathLength="1" x1="33" y1="0" x2="24.2" y2="100"/><line style="--i:2" pathLength="1" x1="44" y1="0" x2="37.1" y2="100"/><line style="--i:3" pathLength="1" x1="28" y1="0" x2="37.1" y2="100"/><line style="--i:4" pathLength="1" x1="40" y1="0" x2="50" y2="100"/><line style="--i:5" pathLength="1" x1="61" y1="0" x2="50" y2="100"/><line style="--i:6" pathLength="1" x1="55" y1="0" x2="62.9" y2="100"/><line style="--i:7" pathLength="1" x1="72" y1="0" x2="62.9" y2="100"/><line style="--i:8" pathLength="1" x1="68" y1="0" x2="75.8" y2="100"/><line style="--i:9" pathLength="1" x1="90" y1="0" x2="75.8" y2="100"/><line style="--i:10" pathLength="1" x1="20" y1="0" x2="50" y2="100"/><line style="--i:11" pathLength="1" x1="82" y1="0" x2="62.9" y2="100"/></svg></div>
+        <h2 class="op-title sc" data-t="Enemy">Enemy</h2>
+      </div>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A man rents a film and sees himself in it.</p>
     </div>
   </div>
@@ -341,8 +363,10 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>07</span><span>2015</span><span>121 min</span><span>In English and Spanish</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Sicario</h2>
-      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <div class="op-card" data-fx="o 1 0 .84 .97">
+        <h2 class="op-title" data-letters>Sicario</h2>
+        <div class="op-art" aria-hidden="true"><i class="dark sc"></i></div>
+      </div>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">In Mexico, sicario means hitman.</p>
     </div>
   </div>
@@ -378,8 +402,10 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>08</span><span>2016</span><span>116 min</span><span>In English</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Arrival</h2>
-      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <div class="op-card" data-fx="o 1 0 .84 .97">
+        <div class="op-art" aria-hidden="true"><div class="ring"><svg viewBox="0 0 100 100"><g filter="url(#ink)" transform="rotate(-100 50 50)"><circle class="r1" cx="50" cy="50" r="38" pathLength="1"/><circle class="r2" cx="50" cy="50" r="38" pathLength="1"/><circle class="r3" cx="50" cy="50" r="45.5" pathLength="1"/></g></svg></div></div>
+        <h2 class="op-title" data-letters>Arrival</h2>
+      </div>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A sentence with no first word and no last.</p>
     </div>
   </div>
@@ -416,8 +442,10 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>09</span><span>2017</span><span>163 min</span><span>In English</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Blade Runner 2049</h2>
-      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <div class="op-card" data-fx="o 1 0 .84 .97">
+        <h2 class="op-title"><span class="l1 sc">Blade Runner</span> <span class="l2 sc" data-t="2049">2049</span></h2>
+        <div class="op-art" aria-hidden="true"><i class="scan amb"></i></div>
+      </div>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Cells interlinked within cells interlinked.</p>
     </div>
   </div>
@@ -453,8 +481,11 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>10</span><span>2021</span><span>155 min</span><span>In English</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Dune</h2>
-      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <div class="op-card" data-fx="o 1 0 .84 .97">
+        <div class="op-art" aria-hidden="true"><i class="sun sc"></i></div>
+        <h2 class="op-title sc">Dune</h2>
+        <div class="op-art" aria-hidden="true"><i class="wind amb"></i><svg class="crest" viewBox="0 0 160 6" preserveAspectRatio="none"><path d="M0 3C26 .6 50 1 76 2.6S124 4.6 160 1V6H0Z"/><path class="edge" d="M0 3C26 .6 50 1 76 2.6S124 4.6 160 1"/></svg><i class="sand"></i></div>
+      </div>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Dreams are messages from the deep.</p>
     </div>
   </div>
@@ -491,8 +522,11 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>11</span><span>2024</span><span>166 min</span><span>In English</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Dune: Part Two</h2>
-      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <div class="op-card" data-fx="o 1 0 .84 .97">
+        <div class="op-art" aria-hidden="true"><i class="sun"></i><i class="moon sc"></i></div>
+        <h2 class="op-title"><span class="l2 sc">Dune</span><span class="colon">: </span><span class="l1 sc">Part Two</span></h2>
+        <div class="op-art" aria-hidden="true"><i class="worm"></i><svg class="crest" viewBox="0 0 160 6" preserveAspectRatio="none"><path d="M0 2C30 4.4 58 3.6 84 1.6S134 .4 160 3V6H0Z"/><path class="edge" d="M0 2C30 4.4 58 3.6 84 1.6S134 .4 160 3"/></svg><i class="sand"></i></div>
+      </div>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">May thy knife chip and shatter.</p>
     </div>
   </div>
@@ -529,8 +563,10 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>12</span><span>2026</span><span>150 min</span><span>In English</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Dune: Part Three</h2>
-      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <div class="op-card" data-fx="o 1 0 .84 .97">
+        <h2 class="op-title"><span class="l2 sc">Dune</span><span class="colon">: </span><span class="l1 sc">Part Three</span></h2>
+        <div class="op-art" aria-hidden="true"><svg class="crest" viewBox="0 0 160 6" preserveAspectRatio="none"><path d="M0 3.4C24 1 46 .8 70 2.4S128 5 160 2V6H0Z"/><path class="edge" d="M0 3.4C24 1 46 .8 70 2.4S128 5 160 2"/></svg><i class="sand"></i><i class="flash sc"></i></div>
+      </div>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Twelve years later.</p>
     </div>
   </div>
