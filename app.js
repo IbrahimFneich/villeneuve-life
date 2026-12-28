@@ -75,8 +75,9 @@ menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closes
 
 // ---------- version and release notes ----------
 // Every change that ships raises VER and adds its note at the top of NOTES. tools/check.cjs fails when they disagree.
-const VER = '1.0.0';
+const VER = '1.1.0';
 const NOTES = [
+  ['1.1.0', '2026-12-29', ['Every film now opens on its own title, made from one idea in the film: a date that rolls over to the 32nd, a word that uncoils from a whirlpool, a maze under a torch, a sun going behind a moon.', 'The titles follow your scroll. With motion turned off, each one stands as a finished picture.']],
   ['1.0.0', '2026-12-28', ['First version: twelve films, each with its own scroll scene and its own sound.', 'A life in dates, the nine quiet years, the people he keeps working with, the filmography and what comes next.']],
 ];
 const notes = $('#notes');
@@ -127,8 +128,12 @@ hooks.forEach((h) => {
 });
 window.LIFE = { hooks, VER, NOTES }; // for the scripts in tools/
 
-// An opener title is sized so that the whole title fits on one line.
-$$('.op-title').forEach((t) => t.style.setProperty('--ch', Math.max(6, t.textContent.trim().length)));
+// Film titles: a title marked data-letters gets one span for each letter, numbered --i, so styles.css can move each one.
+$$('.op-title[data-letters]').forEach((t) => {
+  const s = t.textContent.trim();
+  t.setAttribute('aria-label', s);
+  t.innerHTML = [...s].map((c, i) => `<span style="--i:${i}" aria-hidden="true">${c}</span>`).join('');
+});
 
 if (fx) {
   $$('[data-roll]').forEach((el) => splitText(el, 'char', (i) => `y 110% 0% ${.12 + i * .035} ${.3 + i * .035} out`));
@@ -175,6 +180,9 @@ const items = fx ? $$('[data-fx]').map((el) => {
   return { el, props, src, last: '' };
 }) : [];
 
+// Each film opener hands its progress to CSS as --p, and styles.css draws that film's title from it.
+const openers = fx ? $$('.opener').map((el) => ({ el, last: -1 })) : [];
+
 const boxes = new Map();
 const docTop = (el) => { let t = 0; for (let n = el; n; n = n.offsetParent) t += n.offsetTop; return t; };
 const boxOf = (el) => {
@@ -198,6 +206,10 @@ const valueAt = (tracks, p) => {
   });
 };
 function render() {
+  openers.forEach((o) => {
+    const p = +clamp01(progressOf(o.el)).toFixed(4);
+    if (p !== o.last) { o.last = p; o.el.style.setProperty('--p', p); }
+  });
   items.forEach((it) => {
     const p = Math.min(1.1, Math.max(-0.1, progressOf(it.src)));
     const v = {};

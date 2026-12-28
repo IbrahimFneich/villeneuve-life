@@ -23,12 +23,12 @@ Then open http://127.0.0.1:8110/.
 | File | What it holds |
 |:--|:--|
 | `index.html` | All the text: cover, life, the twelve chapters, filmography, credits |
-| `styles.css` | Layout, the type, one palette per film |
+| `styles.css` | Layout, the type, one palette per film, the twelve film titles |
 | `app.js` | The scroll engine, the numbers worked out from the page, the menu, the timecode, the release notes |
 | `scenes/core.js` | The scene registry, the drawing kit, and the sound engine |
 | `scenes/cover.js` | The cover |
 | `scenes/<name>.js` | One file per film: its scroll scene and its sound |
-| `assets/` | Six photographs from Wikimedia Commons, credited at the foot of the page |
+| `assets/` | Six photographs from Wikimedia Commons, credited at the foot of the page, and the maze drawn inside one film title |
 | `tools/` | Two checks that run the page in a hidden browser |
 
 The filmography table, the totals in the prologue and "the company he keeps" are not typed in: `app.js` works
@@ -53,12 +53,20 @@ Sound.beds.name = function () { return this.bed(1, (k) => { /* a quiet loop */ }
 The top comment of `scenes/core.js` has the full contract. Every scene file starts with a note on what it shows,
 shot by shot.
 
+## How a film title works
+
+Every film opens on its own title card, built in `index.html` and `styles.css` only. `app.js` hands each opener
+its scroll progress as the CSS variable `--p`, from 0 to 1. A layer marked `.sc` follows it by running its
+keyframes paused, with a negative delay taken from `--p`: a keyframe at 30% is what shows 30% of the way through
+the opener. Layers marked `.amb` move by themselves (wind, snow, rain) and stop when motion is off. Inside a
+card 1em is 1% of the widest 16:9 box that fits the screen, so a card keeps its shape on a phone held upright.
+
 ## Checks
 
 Both need Node 18 or newer and Playwright, and neither opens a window.
 
 ```
-NODE_PATH=$(npm root -g) node tools/check.cjs            # the whole page: errors, missing files, sideways scroll, reduced motion
+NODE_PATH=$(npm root -g) node tools/check.cjs            # the whole page: errors, missing files, sideways scroll, titles that do not fit, reduced motion
 NODE_PATH=$(npm root -g) node tools/check.cjs --sound    # also starts every sound and compares their levels
 NODE_PATH=$(npm root -g) node tools/shot.cjs shell       # a contact sheet of one scene, and what a frame costs
 ```
