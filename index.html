@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Villeneuve Life</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="An unofficial scrolling tribute to the work and life of Denis Villeneuve, where every chapter puts somebody small in front of something too big to understand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('fx-on');</script>
+</head>
+<body>
+
+<button class="menu-btn" id="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Open the chapter index"><i></i><i></i><i></i></button>
+<p class="side-label mono" id="side" aria-hidden="true"></p>
+<div class="hud mono" id="hud" aria-hidden="true"><span id="hud-film">Approach</span><span id="hud-tc">00:00:00:00</span><span id="hud-note">24 fps</span></div>
+<button class="sound-btn mono" id="sound" aria-pressed="false">Sound off</button>
+<dialog class="menu" id="menu" aria-label="Chapters">
+  <form method="dialog"><button class="menu-x" aria-label="Close the chapter index">Close</button></form>
+  <p class="mono menu-k">Work and life of Denis Villeneuve</p>
+  <ol class="menu-list" id="menu-list"></ol>
+</dialog>
+<dialog class="notes" id="notes" aria-label="What is new"></dialog>
+
+<main>
+
+
+<!-- ============ COVER ============ -->
+<header class="scene cover" id="top" data-sound="hush" data-scene="approach">
+  <div class="stage">
+    <canvas class="cv" aria-hidden="true"></canvas>
+    <p class="cover-meta mono"><span>Work and life of Denis Villeneuve</span><span>An unofficial tribute</span></p>
+    <h1 class="cover-word" aria-label="Villeneuve"><span class="cw" data-fx="ls .7em .12em 0 .26 out | bl 30px 0px 0 .2 | o 0 1 0 .14 | o 1 0 .5 .62">Villeneuve</span></h1>
+    <figure class="cover-ph" data-fx="o 0 1 .16 .26 | y 40px 0px .16 .3 out | o 1 0 .5 .6">
+      <img src="assets/villeneuve-2024.jpg" alt="Denis Villeneuve in a black jacket, looking to one side, in London in 2024" width="1008" height="1326">
+      <figcaption class="mono">London, 2024</figcaption>
+    </figure>
+    <p class="cover-line l1" data-fx="o 0 1 .2 .27 | y 40px 0px .2 .3 out | o 1 0 .5 .58">Born in Gentilly, Quebec, on 3 October 1967.</p>
+    <p class="cover-line l2" data-fx="o 0 1 .3 .37 | y 40px 0px .3 .4 out | o 1 0 .5 .58">Twelve feature films. In each one, somebody small stands in front of something too big to understand.</p>
+    <p class="cover-hint mono" data-fx="o 1 0 0 .05">Scroll down. You are walking towards it.</p>
+  </div>
+</header>
+
+<!-- ============ PROLOGUE ============ -->
+<section class="band paper intro" id="intro" data-sound="hush" data-label="Prologue">
+  <div class="wrap">
+    <p class="kicker mono">Prologue</p>
+    <p class="statement" data-words>Denis Villeneuve makes films about people who stand in front of something too large to take in: a war, a maze, a border, a language, a desert. He would rather show it than explain it. So this page keeps its words short. You scroll, and you walk up to each film the way his people walk up to theirs.</p>
+    <ul class="facts">
+      <li><b data-total="films" data-roll>12</b><span>feature films, 1998 to 2026</span></li>
+      <li><b data-total="hours" data-roll>24</b><span>hours of running time, back to back</span></li>
+      <li><b data-total="wins" data-roll>11</b><span>Academy Awards won by his films</span></li>
+      <li><b data-total="noms" data-roll>33</b><span>Academy Award nominations, before any for the twelfth film</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ LIFE ============ -->
+<section class="band paper life" id="life" data-sound="hush" data-label="Life">
+  <div class="scene tl" style="--len:1220vh">
+    <div class="stage tl-stage">
+      <p class="tl-head mono">Life</p>
+      <article class="ev"><p class="ev-y">1967</p><div class="ev-t"><p>Born on 3 October in Gentilly, a village on the St. Lawrence that is part of Bécancour, Quebec. His father, Jean, is a notary; his mother is Nicole Demers. He is the eldest of four. A nuclear power station stands in sight of the house: “having something like a nuclear power plant three miles from my home may have caused me to become a natural worrier.”</p></div><figure class="ev-f frame photo" style="--gw:.82"><img src="assets/gentilly.jpg" alt="The two reactor buildings of the Gentilly nuclear station on a flat shore, seen across the water" width="1600" height="729" loading="lazy"><figcaption class="mono">The Gentilly nuclear station, 2011. Photo: Bouchecl, CC BY-SA 3.0</figcaption></figure></article>
+      <article class="ev"><p class="ev-y">1980</p><div class="ev-t"><p>At thirteen he finds Frank Herbert's <em>Dune</em>: “to come across a sci-fi novel when I was 13 that had ecology as a subject… it had a huge impact on me.” With a friend, Nicolas Kadima, he starts on storyboards for a film of it: “Nicolas was a very good artist, so he did the drawing, and I would tell the stories.”</p></div><figure class="ev-f frame" style="--gw:.4"><span>Dune<br>age 13</span></figure></article>
+      <article class="ev"><p class="ev-y">1990</p><div class="ev-t"><p>After boarding at the Séminaire Saint-Joseph in Trois-Rivières and pure sciences at college, he studies film at the Université du Québec à Montréal. On 24 September he leaves on <em>La Course Europe-Asie</em>, a Radio-Canada series that sends eight young people around the world to make short films.</p></div><figure class="ev-f frame" style="--gw:.46"><span>La Course</span></figure></article>
+      <article class="ev"><p class="ev-y">1991</p><div class="ev-t"><p>On 1 April he is announced as the winner. The trip has lasted about six months, with a short film of three to five minutes almost every week. The win opens the door of the National Film Board of Canada.</p></div><figure class="ev-f frame" style="--gw:.36"><span>Winner<br>1 April</span></figure></article>
+      <article class="ev"><p class="ev-y">1994</p><div class="ev-t"><p><em>REW-FFWD</em>, his first film for the National Film Board: thirty minutes about a photographer stranded in Trench Town, Kingston, Jamaica, when his car breaks down.</p></div><figure class="ev-f frame" style="--gw:.42"><span>NFB<br>30 min</span></figure></article>
+      <article class="ev"><p class="ev-y">1998</p><div class="ev-t"><p><em>Un 32 août sur terre</em>, his first feature, opens at Cannes on 21 May, in the section Un Certain Regard.</p></div><figure class="ev-f frame" style="--gw:.5"><span>Cannes</span></figure></article>
+      <article class="ev"><p class="ev-y">2001</p><div class="ev-t"><p><em>Maelström</em> wins five Genie Awards, eight Jutra Awards and the international critics' prize in Berlin. Then he stops: “I went into filmmaking a bit too quickly, and those movies were driven by ego.” He spends the next years raising his children.</p></div><figure class="ev-f frame" style="--gw:.34"><span>Stop</span></figure></article>
+      <article class="ev"><p class="ev-y">2008</p><div class="ev-t"><p>He comes back with a short. <em>Next Floor</em>, eleven minutes about a banquet whose floor keeps giving way, wins the Canal+ prize for best short film at the Critics' Week in Cannes.</p></div><figure class="ev-f frame" style="--gw:.4"><span>Next Floor<br>11 min</span></figure></article>
+      <article class="ev"><p class="ev-y">2009</p><div class="ev-t"><p><em>Polytechnique</em>, his first feature in nine years, opens in Quebec on 6 February. It wins nine Genie Awards.</p></div><figure class="ev-f frame bw" style="--gw:.52"><span>Black<br>and white</span></figure></article>
+      <article class="ev"><p class="ev-y">2011</p><div class="ev-t"><p><em>Incendies</em> is nominated for the Academy Award for Best Foreign Language Film. It had opened in Venice on 3 September 2010 and was named best Canadian film in Toronto.</p></div><figure class="ev-f frame" style="--gw:.44"><span>Oscar<br>nominee</span></figure></article>
+      <article class="ev"><p class="ev-y">2013</p><div class="ev-t"><p>Two films in English reach the festivals nine days apart: <em>Prisoners</em> at Telluride on 30 August, <em>Enemy</em> in Toronto on 8 September. <em>Enemy</em> was shot first.</p></div><figure class="ev-f frame photo" style="--gw:.5"><img src="assets/villeneuve-2013.jpg" alt="Denis Villeneuve in a dark suit and tie at the Toronto festival, speaking to someone out of the picture" width="881" height="1300" loading="lazy"><figcaption class="mono">Toronto, 2013. Photo: Tabercil, CC BY-SA 2.0</figcaption></figure></article>
+      <article class="ev"><p class="ev-y">2017</p><div class="ev-t"><p><em>Arrival</em> brings eight Academy Award nominations, his first as a director among them. <em>Blade Runner 2049</em> opens on 6 October. In December he is named an Officer of the Order of Canada.</p></div><figure class="ev-f frame photo" style="--gw:.54"><img src="assets/villeneuve-2017.jpg" alt="Denis Villeneuve in a pale blue shirt, speaking into a microphone on a convention panel" width="968" height="1300" loading="lazy"><figcaption class="mono">San Diego, 2017. Photo: Gage Skidmore, CC BY-SA 3.0</figcaption></figure></article>
+      <article class="ev"><p class="ev-y">2018</p><div class="ev-t"><p>Sits on the jury of the Cannes Film Festival, under its president, Cate Blanchett. The next year Quebec makes him a knight of the Ordre national du Québec.</p></div><figure class="ev-f frame photo" style="--gw:.5"><img src="assets/villeneuve-2018.jpg" alt="Denis Villeneuve in a blue jacket, smiling, in front of an olive tree at Cannes" width="634" height="738" loading="lazy"><figcaption class="mono">Cannes, 2018. Photo: Georges Biard, CC BY-SA 4.0</figcaption></figure></article>
+      <article class="ev"><p class="ev-y">2021</p><div class="ev-t"><p><em>Dune</em>, the book he storyboarded as a boy, opens in Venice on 3 September. It wins six Academy Awards.</p></div><figure class="ev-f frame imax" style="--gw:.7"><span>Dune</span></figure></article>
+      <article class="ev"><p class="ev-y">2024</p><div class="ev-t"><p><em>Dune: Part Two</em> opens on 1 March. In October France makes him a knight of its Ordre des Arts et des Lettres.</p></div><figure class="ev-f frame imax" style="--gw:.76"><span>Part<br>Two</span></figure></article>
+      <article class="ev"><p class="ev-y">2025</p><div class="ev-t"><p>On 25 June Amazon MGM Studios announces him as the director of the next James Bond film. “I grew up watching James Bond films with my father, ever since Dr. No with Sean Connery.”</p></div><figure class="ev-f frame" style="--gw:.36"><span>007</span></figure></article>
+      <article class="ev"><p class="ev-y">2026</p><div class="ev-t"><p><em>Dune: Part Three</em> opens on 18 December, most of it shot on 65mm film. He has said it is his last <em>Dune</em>.</p></div><figure class="ev-f frame photo" style="--gw:.54"><img src="assets/villeneuve-2026.jpg" alt="Denis Villeneuve with a grey beard, in a pinstripe jacket, smiling and looking down" width="1036" height="1300" loading="lazy"><figcaption class="mono">Paris, December 2026. Photo: Elyot Boudart, CC BY-SA 4.0</figcaption></figure></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW HE WORKS ============ -->
+<section class="band ink onset" id="onset" data-sound="hush" data-label="How he works">
+  <div class="wrap">
+    <p class="kicker mono">In his own words</p>
+    <h2 class="sect-h" data-words>How he works</h2>
+    <ol class="rules">
+      <li data-fx="x -40vw 0vw .1 .45 out | o 0 1 .1 .4"><b>Image first.</b><span>“Dialogue is for theatre and television. I don't remember movies because of a good line, I remember movies because of a strong image.”</span></li>
+      <li data-fx="x 40vw 0vw .14 .5 out | o 0 1 .14 .45"><b>Silence.</b><span>“My favourite sound is silence.”</span></li>
+      <li data-fx="x -40vw 0vw .18 .55 out | o 0 1 .18 .5"><b>No phones.</b><span>“Cinema is an act of presence.” Mobile phones have been banned on his sets from the first day.</span></li>
+      <li data-fx="x 40vw 0vw .22 .6 out | o 0 1 .22 .55"><b>Storyboards.</b><span>He drew his first <em>Dune</em> as a teenager. On the real one: “The key was to start alone with my storyboard artist.”</span></li>
+      <li data-fx="x -40vw 0vw .26 .65 out | o 0 1 .26 .6"><b>Real sand.</b><span>On <em>Dune</em> the green screens were replaced by sand-coloured ones, and plates vibrating under the sand made the actors really sink.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 01 UN 32 AOÛT SUR TERRE ============ -->
+<section class="chapter ch-flats" id="august32" data-sound="flats" data-title="Un 32 août sur terre" data-year="1998" data-min="88" data-budget="—" data-gross="—" data-oscars="0/0" data-format="André Turpin">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>01</span><span>1998</span><span>88 min</span><span>In French</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Un 32 août sur terre</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">The day after the 31st of August.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">Simone walks away from a car accident and decides to have a child. She asks her best friend, Philippe, to be the father. He says yes, on one condition: it has to happen in a desert.</p>
+    <div class="cols">
+      <p>So they leave Montréal for Salt Lake City and the salt desert of Utah, and a small story about two friends becomes a picture of two specks on a white plain. Villeneuve wrote it himself and filmed on the Bonneville Salt Flats with André Turpin, the cinematographer who would also photograph <em>Maelström</em> and <em>Incendies</em>.</p>
+      <p>It opened at Cannes, in Un Certain Regard, on 21 May 1998, travelled to more than 35 festivals and was Canada's submission for the Academy Awards. Alexis Martin won the Jutra for best actor. The flat horizon with somebody small in front of it is already here.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Written and directed by</dt><dd>Denis Villeneuve</dd></div>
+      <div><dt>Produced by</dt><dd data-people>Roger Frappier</dd></div>
+      <div><dt>Starring</dt><dd data-people>Pascale Bussières, Alexis Martin, Emmanuel Bilodeau, Paule Baillargeon</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>André Turpin</dd></div>
+      <div><dt>Editing</dt><dd data-people>Sophie Leblond</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="flats"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <p class="aside">The title is a date: the 32nd of August, on Earth.</p>
+    <ul class="stats">
+      <li><b data-roll>88</b><span>minutes</span></li>
+      <li><b><i data-roll>35</i>+</b><span>festivals showed it</span></li>
+      <li><b data-roll>1998</b><span>Cannes, Un Certain Regard</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 02 MAELSTRÖM ============ -->
+<section class="chapter ch-whirl" id="maelstrom" data-sound="whirl" data-title="Maelström" data-year="2000" data-min="88" data-budget="—" data-gross="—" data-oscars="0/0" data-format="André Turpin">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>02</span><span>2000</span><span>88 min</span><span>In French</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Maelström</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Told by a fish that is about to be cut up.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">Bibiane is 25 and coming apart. One night she hits a man with her car and drives on. The story is told by a fish on a fishmonger's block.</p>
+    <div class="cols">
+      <p>The man is a 53-year-old Norwegian Canadian fishmonger. She gets rid of the evidence by driving the car into a river, and then meets his son, Evian, a diver. Water is everywhere in the film, and so is the fish: an animatronic creature modelled on a prehistoric species, with the voice of Pierre Lebeau.</p>
+      <p>The idea came from a trout dinner that gave Villeneuve food poisoning. The film won five Genie Awards, among them best picture, direction and screenplay, eight Jutra Awards and the international critics' prize in Berlin. Then its director stopped.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Written and directed by</dt><dd>Denis Villeneuve</dd></div>
+      <div><dt>Produced by</dt><dd data-people>Roger Frappier, Luc Vandal</dd></div>
+      <div><dt>Starring</dt><dd data-people>Marie-Josée Croze, Jean-Nicolas Verreault, Stephanie Morgenstern, Pierre Lebeau (voice of the fish)</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>André Turpin</dd></div>
+      <div><dt>Music</dt><dd data-people>Pierre Desrochers</dd></div>
+      <div><dt>Editing</dt><dd data-people>Richard Comeau</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="whirl"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <ul class="stats">
+      <li><b data-roll>5</b><span>Genie Awards, best picture among them</span></li>
+      <li><b data-roll>8</b><span>Jutra Awards</span></li>
+      <li><b data-roll>35</b><span>days of shooting, in the autumn of 1999</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ THE NINE QUIET YEARS ============ -->
+<section class="band quiet" id="quiet" data-sound="hush" data-label="Nine quiet years">
+  <div class="scene" style="--len:440vh">
+    <div class="stage">
+      <ol class="quiet-years" aria-label="2001 to 2008">
+        <li data-fx="o 0 1 .04 .08 | o 1 .16 .12 .2">2001</li>
+        <li data-fx="o 0 1 .14 .18 | o 1 .16 .22 .3">2002</li>
+        <li data-fx="o 0 1 .24 .28 | o 1 .16 .32 .4">2003</li>
+        <li data-fx="o 0 1 .34 .38 | o 1 .16 .42 .5">2004</li>
+        <li data-fx="o 0 1 .44 .48 | o 1 .16 .52 .6">2005</li>
+        <li data-fx="o 0 1 .54 .58 | o 1 .16 .62 .7">2006</li>
+        <li data-fx="o 0 1 .64 .68 | o 1 .16 .72 .8">2007</li>
+        <li data-fx="o 0 1 .74 .78 | o 1 .16 .82 .9">2008</li>
+      </ol>
+      <p class="quiet-line" data-fx="o 0 1 .06 .14 | o 1 0 .36 .42">After <em>Maelström</em> he does not release a feature film for nine years.</p>
+      <p class="quiet-line" data-fx="o 0 1 .44 .52 | o 1 0 .72 .78">“I went into filmmaking a bit too quickly, and those movies were driven by ego.”</p>
+      <p class="quiet-line" data-fx="o 0 1 .8 .88">He later called the pause “probably the best and most important artistic decision I've ever made.”</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 POLYTECHNIQUE ============ -->
+<section class="chapter ch-sixth" id="polytechnique" data-sound="sixth" data-title="Polytechnique" data-year="2009" data-min="77" data-budget="CA$6M" data-gross="—" data-oscars="0/0" data-format="Pierre Gill">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>03</span><span>2009</span><span>77 min</span><span>Black and white</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Polytechnique</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Montréal, 6 December 1989.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">On 6 December 1989 a man walked into the École Polytechnique in Montréal and killed fourteen women because they were women. The film follows two students through that afternoon, and after it.</p>
+    <div class="cols">
+      <p>Villeneuve filmed it in black and white, to keep the blood off the screen, and in two versions, one in French and one in English. The killer is never named; the credits call him only “the killer”. The film stays with Valérie and Jean-François, two students who live through the day.</p>
+      <p>It opened in Quebec on 6 February 2009 and was shown at the Directors' Fortnight in Cannes that May. It won nine Genie Awards, best picture and direction among them, and five Jutras. The fourteen women are named in the scene below.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Screenplay</dt><dd data-people>Jacques Davidts, Denis Villeneuve</dd></div>
+      <div><dt>Produced by</dt><dd data-people>Maxime Rémillard, Don Carmody</dd></div>
+      <div><dt>Starring</dt><dd data-people>Karine Vanasse, Sébastien Huberdeau, Maxim Gaudette, Evelyne Brochu</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Pierre Gill</dd></div>
+      <div><dt>Music</dt><dd data-people>Benoît Charest</dd></div>
+      <div><dt>Editing</dt><dd data-people>Richard Comeau</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="sixth"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <ul class="stats">
+      <li><b data-roll>77</b><span>minutes</span></li>
+      <li><b data-roll>2</b><span>versions, filmed side by side: French and English</span></li>
+      <li><b data-roll>9</b><span>Genie Awards</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 04 INCENDIES ============ -->
+<section class="chapter ch-one" id="incendies" data-sound="one" data-title="Incendies" data-year="2010" data-min="131" data-budget="$6.8M" data-gross="—" data-oscars="0/1" data-format="André Turpin">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>04</span><span>2010</span><span>131 min</span><span>In French and Arabic</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Incendies</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">One plus one. Can it make one?</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">A mother's will sends her twins from Montréal to the Middle East with two sealed letters: one for the father they thought was dead, one for a brother they did not know they had.</p>
+    <div class="cols">
+      <p>Adapted from Wajdi Mouawad's play. The film moves between Jeanne and Simon's search and their mother Nawal's life years before: a bus set on fire, and fifteen years in the prison of Kfar Ryat, where she became “the woman who sings”. What the twins find at the end is a sum that should not be possible.</p>
+      <p>It was shot in 40 days, 15 of them in Jordan, where a street in Amman was dressed with rubble to stand in for Beirut. Radiohead's “You and Whose Army?” was in the script from the start. It opened in Venice, was named best Canadian film in Toronto, won eight Genies and nine Jutras, and was nominated for the Academy Award for Best Foreign Language Film.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Screenplay</dt><dd data-people>Denis Villeneuve, Valérie Beaugrand-Champagne</dd></div>
+      <div><dt>Play</dt><dd>Wajdi Mouawad</dd></div>
+      <div><dt>Produced by</dt><dd data-people>Luc Déry, Kim McCraw</dd></div>
+      <div><dt>Starring</dt><dd data-people>Lubna Azabal, Mélissa Désormeaux-Poulin, Maxim Gaudette, Rémy Girard, Abdelghafour Elaaziz</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>André Turpin</dd></div>
+      <div><dt>Music</dt><dd data-people>Grégoire Hetzel</dd></div>
+      <div><dt>Editing</dt><dd data-people>Monique Dartonne</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="one"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“Un plus un, ça peut faire un ?”</p><cite class="mono">Simon (Maxim Gaudette): one plus one, can it make one?</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>40</b><span>days of shooting, 15 of them in Jordan</span></li>
+      <li><b data-roll>8</b><span>Genie Awards</span></li>
+      <li><b data-roll>1</b><span>Academy Award nomination, his first film to get one</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 05 PRISONERS ============ -->
+<section class="chapter ch-maze" id="prisoners" data-sound="maze" data-title="Prisoners" data-year="2013" data-min="153" data-budget="$46M" data-gross="$122M" data-oscars="0/1" data-format="Roger Deakins">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>05</span><span>2013</span><span>153 min</span><span>In English</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Prisoners</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Two girls go missing on Thanksgiving.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">On Thanksgiving, in a Pennsylvania suburb, two small girls go out to look for a lost whistle and do not come back. One of the fathers decides not to wait for the police.</p>
+    <div class="cols">
+      <p>His first film for a Hollywood studio is a thriller that will not hurry: 153 minutes of sleet, basements and wrong turns, with Hugh Jackman as the father and Jake Gyllenhaal as Detective Loki. Aaron Guzikowski's script grew out of one of his own short stories. The film was first rated NC-17, and was re-edited for an R.</p>
+      <p>It is the first of three films with Roger Deakins, who shot it on digital cameras and, for a scene lit by candles, rated them at 1,600 ASA. The music is by Jóhann Jóhannsson, who went on to score <em>Sicario</em> and <em>Arrival</em>. Planned for Connecticut, it was filmed in Georgia. Deakins was nominated for the Academy Award.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Screenplay</dt><dd data-people>Aaron Guzikowski</dd></div>
+      <div><dt>Produced by</dt><dd data-people>Broderick Johnson, Kira Davis, Andrew A. Kosove, Adam Kolbrenner</dd></div>
+      <div><dt>Starring</dt><dd data-people>Hugh Jackman, Jake Gyllenhaal, Viola Davis, Maria Bello, Terrence Howard, Melissa Leo, Paul Dano</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Roger Deakins</dd></div>
+      <div><dt>Music</dt><dd data-people>Jóhann Jóhannsson</dd></div>
+      <div><dt>Editing</dt><dd data-people>Joel Cox, Gary D. Roach</dd></div>
+      <div><dt>Production design</dt><dd data-people>Patrice Vermette</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="maze"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <ul class="stats">
+      <li><b data-roll>153</b><span>minutes</span></li>
+      <li><b data-roll>1,600</b><span>ASA, for a scene lit by candles</span></li>
+      <li><b>$<i data-roll>122</i>M</b><span>worldwide</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 06 ENEMY ============ -->
+<section class="chapter ch-web" id="enemy" data-sound="web" data-title="Enemy" data-year="2013" data-min="90" data-budget="—" data-gross="$3.5M" data-oscars="0/0" data-format="Nicolas Bolduc">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>06</span><span>2013</span><span>90 min</span><span>In English</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Enemy</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A man rents a film and sees himself in it.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">A history teacher in Toronto rents a film and notices, in a small part, a man who looks exactly like him. He goes to find him.</p>
+    <div class="cols">
+      <p>Based on José Saramago's novel <em>The Double</em>, and shot in Toronto from May 2012, before <em>Prisoners</em>, though it came out after it. Jake Gyllenhaal plays both men. For the scenes with the two of them together the camera repeated its moves under motion control, and Gyllenhaal acted to a tennis ball.</p>
+      <p>The city is filmed in yellow, and spiders walk through it without a word of explanation, up to the last shot. The film won five Canadian Screen Awards from ten nominations, best director among them.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Screenplay</dt><dd data-people>Javier Gullón</dd></div>
+      <div><dt>Novel</dt><dd>José Saramago</dd></div>
+      <div><dt>Produced by</dt><dd data-people>M. A. Faura, Niv Fichman</dd></div>
+      <div><dt>Starring</dt><dd data-people>Jake Gyllenhaal, Mélanie Laurent, Sarah Gadon, Isabella Rossellini</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Nicolas Bolduc</dd></div>
+      <div><dt>Music</dt><dd data-people>Danny Bensi, Saunder Jurriaans</dd></div>
+      <div><dt>Editing</dt><dd data-people>Matthew Hannam</dd></div>
+      <div><dt>Production design</dt><dd data-people>Patrice Vermette</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="web"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“Chaos is order yet undeciphered.”</p><cite class="mono">The film's opening card, after José Saramago</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>90</b><span>minutes, his shortest film in English</span></li>
+      <li><b data-roll>2</b><span>men, one actor</span></li>
+      <li><b data-roll>5</b><span>Canadian Screen Awards</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 07 SICARIO ============ -->
+<section class="chapter ch-border" id="sicario" data-sound="border" data-title="Sicario" data-year="2015" data-min="121" data-budget="$30M" data-gross="$85M" data-oscars="0/3" data-format="Roger Deakins">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>07</span><span>2015</span><span>121 min</span><span>In English and Spanish</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Sicario</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">In Mexico, sicario means hitman.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">An FBI agent who goes by the book is lent to a task force on the Mexican border, and slowly understands that nobody has told her what it is for.</p>
+    <div class="cols">
+      <p>Taylor Sheridan's script follows Kate Macer into Ciudad Juárez and back, and then down into a tunnel at dusk. Most of the lines written for Benicio del Toro's Alejandro were cut after the two of them worked on the part, and an opening scene for him was filmed and then removed, to keep the first act with Kate.</p>
+      <p>Roger Deakins shot the tunnel with a real thermal camera, and with an image intensifier on the lens for the night vision. The film competed for the Palme d'Or at Cannes and was nominated for three Academy Awards: cinematography, original score and sound editing.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Written by</dt><dd data-people>Taylor Sheridan</dd></div>
+      <div><dt>Produced by</dt><dd data-people>Basil Iwanyk, Edward L. McDonnell, Molly Smith, Thad Luckinbill, Trent Luckinbill</dd></div>
+      <div><dt>Starring</dt><dd data-people>Emily Blunt, Benicio del Toro, Josh Brolin, Daniel Kaluuya, Victor Garber, Jon Bernthal</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Roger Deakins</dd></div>
+      <div><dt>Music</dt><dd data-people>Jóhann Jóhannsson</dd></div>
+      <div><dt>Editing</dt><dd data-people>Joe Walker</dd></div>
+      <div><dt>Production design</dt><dd data-people>Patrice Vermette</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="border"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“You are not a wolf. And this is the land of wolves now.”</p><cite class="mono">Alejandro (Benicio del Toro)</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>121</b><span>minutes</span></li>
+      <li><b data-roll>3</b><span>Academy Award nominations</span></li>
+      <li><b>$<i data-roll>85</i>M</b><span>worldwide</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 08 ARRIVAL ============ -->
+<section class="chapter ch-shell" id="arrival" data-sound="shell" data-title="Arrival" data-year="2016" data-min="116" data-budget="$47M" data-gross="$219M" data-oscars="1/8" data-format="Bradford Young">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>08</span><span>2016</span><span>116 min</span><span>In English</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Arrival</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A sentence with no first word and no last.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">Twelve ships arrive and say nothing. A linguist is asked to find out what they want, and learns a language that changes how she lives in time.</p>
+    <div class="cols">
+      <p>From Ted Chiang's novella <em>Story of Your Life</em>, adapted by Eric Heisserer. The written language of the heptapods was designed by the artist Martine Bertrand: the team built a dictionary of about a hundred circular logograms, and 71 of them are in the film. The look of the ships came from an asteroid, 15 Eunomia.</p>
+      <p>Saint-Fabien, in Quebec, played Montana, over a shoot of 56 days. Bradford Young photographed it, Jóhann Jóhannsson wrote the score and Joe Walker cut it. It was nominated for eight Academy Awards, best picture and Villeneuve's first for directing among them, and won for sound editing.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Screenplay</dt><dd data-people>Eric Heisserer</dd></div>
+      <div><dt>Novella</dt><dd>Ted Chiang</dd></div>
+      <div><dt>Produced by</dt><dd data-people>Shawn Levy, Dan Levine, Aaron Ryder, David Linde</dd></div>
+      <div><dt>Starring</dt><dd data-people>Amy Adams, Jeremy Renner, Forest Whitaker, Michael Stuhlbarg, Tzi Ma</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Bradford Young</dd></div>
+      <div><dt>Music</dt><dd data-people>Jóhann Jóhannsson</dd></div>
+      <div><dt>Editing</dt><dd data-people>Joe Walker</dd></div>
+      <div><dt>Production design</dt><dd data-people>Patrice Vermette</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="shell"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“Despite knowing the journey and where it leads, I embrace it. And I welcome every moment of it.”</p><cite class="mono">Louise Banks (Amy Adams)</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>71</b><span>logograms on screen, from a dictionary of about 100</span></li>
+      <li><b data-roll>8</b><span>Academy Award nominations, one win</span></li>
+      <li><b data-roll>56</b><span>days of shooting, in Quebec</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 09 BLADE RUNNER 2049 ============ -->
+<section class="chapter ch-baseline" id="bladerunner" data-sound="baseline" data-title="Blade Runner 2049" data-year="2017" data-min="163" data-budget="$150M+" data-gross="$287M" data-oscars="2/5" data-format="Roger Deakins">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>09</span><span>2017</span><span>163 min</span><span>In English</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Blade Runner 2049</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Cells interlinked within cells interlinked.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">Thirty years after the first film, a replicant who hunts his own kind digs up a box of bones under a dead tree, and begins to wonder whether one of his memories really happened.</p>
+    <div class="cols">
+      <p>A sequel to Ridley Scott's <em>Blade Runner</em> of 1982, written by Hampton Fancher and Michael Green. Roger Deakins turned down a request for nine camera units and shot most of it with a single camera. A palace in Budapest, once the stock exchange, became the casino in Las Vegas, and Jared Leto wore opaque contact lenses and played Wallace without being able to see.</p>
+      <p>The baseline that K recites after each job comes from Vladimir Nabokov's <em>Pale Fire</em>. The film won two Academy Awards, for Deakins's cinematography and for visual effects, and was nominated for production design, sound editing and sound mixing.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Screenplay</dt><dd data-people>Hampton Fancher, Michael Green</dd></div>
+      <div><dt>Produced by</dt><dd data-people>Andrew A. Kosove, Broderick Johnson, Bud Yorkin, Cynthia Sikes Yorkin</dd></div>
+      <div><dt>Starring</dt><dd data-people>Ryan Gosling, Harrison Ford, Ana de Armas, Sylvia Hoeks, Robin Wright, Jared Leto, Dave Bautista</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Roger Deakins</dd></div>
+      <div><dt>Music</dt><dd data-people>Hans Zimmer, Benjamin Wallfisch</dd></div>
+      <div><dt>Editing</dt><dd data-people>Joe Walker</dd></div>
+      <div><dt>Production design</dt><dd data-people>Dennis Gassner</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="baseline"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“A system of cells interlinked within cells interlinked within cells interlinked within one stem.”</p><cite class="mono">K's baseline (Ryan Gosling), after Nabokov's Pale Fire</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>163</b><span>minutes</span></li>
+      <li><b data-roll>1</b><span>camera for most of it, where nine units were asked for</span></li>
+      <li><b data-roll>2</b><span>Academy Awards</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 10 DUNE ============ -->
+<section class="chapter ch-arrakis" id="dune" data-sound="arrakis" data-title="Dune" data-year="2021" data-min="155" data-budget="$165M" data-gross="$423M" data-oscars="6/10" data-format="Greig Fraser">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>10</span><span>2021</span><span>155 min</span><span>In English</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Dune</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Dreams are messages from the deep.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">A duke is ordered to take over the desert planet that produces the most valuable substance in the universe. His son has been dreaming of the place, and of a girl who lives there.</p>
+    <div class="cols">
+      <p>The book he storyboarded as a boy. Villeneuve filmed the first half of Frank Herbert's novel with large-format digital cameras, then had the picture printed to 35mm film and scanned back. On the largest IMAX screens, selected scenes open up to fill the whole height.</p>
+      <p>On Arrakis the green screens were replaced by sand-coloured ones. The ornithopters were built at full size, weighed more than eleven tons each and travelled to the locations in an Antonov cargo plane. It won six Academy Awards: cinematography, film editing, original score, production design, sound and visual effects.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Screenplay</dt><dd data-people>Jon Spaihts, Denis Villeneuve, Eric Roth</dd></div>
+      <div><dt>Novel</dt><dd>Frank Herbert</dd></div>
+      <div><dt>Produced by</dt><dd data-people>Mary Parent, Denis Villeneuve, Cale Boyter, Joe Caracciolo Jr.</dd></div>
+      <div><dt>Starring</dt><dd data-people>Timothée Chalamet, Rebecca Ferguson, Oscar Isaac, Josh Brolin, Stellan Skarsgård, Zendaya, Jason Momoa, Javier Bardem, Dave Bautista</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Greig Fraser</dd></div>
+      <div><dt>Music</dt><dd data-people>Hans Zimmer</dd></div>
+      <div><dt>Editing</dt><dd data-people>Joe Walker</dd></div>
+      <div><dt>Production design</dt><dd data-people>Patrice Vermette</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="arrakis"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“Dreams are messages from the deep.”</p><cite class="mono">The film's opening card</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>6</b><span>Academy Awards, from ten nominations</span></li>
+      <li><b data-roll>11</b><span>tons, each full-size ornithopter</span></li>
+      <li><b>$<i data-roll>423</i>M</b><span>worldwide</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 11 DUNE: PART TWO ============ -->
+<section class="chapter ch-ride" id="dune2" data-sound="ride" data-title="Dune: Part Two" data-year="2024" data-min="166" data-budget="$190M" data-gross="$731M" data-oscars="2/5" data-format="Greig Fraser">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>11</span><span>2024</span><span>166 min</span><span>In English</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Dune: Part Two</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">May thy knife chip and shatter.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">Paul Atreides lives among the Fremen, learns the desert, and is turned step by step into the figure he has seen in his visions and is afraid of.</p>
+    <div class="cols">
+      <p>The second half of Herbert's novel. The sandworm ride alone took 44 days to film. For Giedi Prime, the Harkonnen home world, Greig Fraser used filters that block visible light, so that the cameras recorded only infrared: a black-and-white picture of a world under a black sun.</p>
+      <p>Carlo Scarpa's Brion tomb in Italy stood in for the Emperor's court. The film was shot for the tall IMAX frame and was also released on 70mm film. Tanya Lapointe, Villeneuve's wife, is one of its producers. It won Academy Awards for sound and for visual effects, and was nominated for best picture.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Screenplay</dt><dd data-people>Denis Villeneuve, Jon Spaihts</dd></div>
+      <div><dt>Novel</dt><dd>Frank Herbert</dd></div>
+      <div><dt>Produced by</dt><dd data-people>Mary Parent, Cale Boyter, Patrick McCormick, Tanya Lapointe, Denis Villeneuve</dd></div>
+      <div><dt>Starring</dt><dd data-people>Timothée Chalamet, Zendaya, Rebecca Ferguson, Austin Butler, Florence Pugh, Javier Bardem, Josh Brolin, Dave Bautista, Stellan Skarsgård, Christopher Walken</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Greig Fraser</dd></div>
+      <div><dt>Music</dt><dd data-people>Hans Zimmer</dd></div>
+      <div><dt>Editing</dt><dd data-people>Joe Walker</dd></div>
+      <div><dt>Production design</dt><dd data-people>Patrice Vermette</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="ride"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“May thy knife chip and shatter.”</p><cite class="mono">Paul Atreides (Timothée Chalamet)</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>44</b><span>days to film the sandworm ride</span></li>
+      <li><b data-roll>2</b><span>Academy Awards, from five nominations</span></li>
+      <li><b>$<i data-roll>731</i>M</b><span>worldwide</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 12 DUNE: PART THREE ============ -->
+<section class="chapter ch-messiah" id="dune3" data-sound="messiah" data-title="Dune: Part Three" data-year="2026" data-min="150" data-budget="$250M+" data-gross="$349M*" data-oscars="0/0" data-format="Linus Sandgren">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>12</span><span>2026</span><span>150 min</span><span>In English</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Dune: Part Three</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Twelve years later.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">Based mainly on Frank Herbert's <em>Dune Messiah</em>, in which Paul Atreides has ruled as Emperor for twelve years, the war fought in his name has crossed the universe, and those closest to him have begun to plot.</p>
+    <div class="cols">
+      <p>It opened on 18 December 2026, written by Villeneuve with Brian K. Vaughan and photographed by Linus Sandgren. After two films on digital cameras, most of this one is on 65mm film, with selected scenes on IMAX film, 16mm for most of the memories, and digital cameras kept for the deep desert. About half of it fills the tall IMAX screen.</p>
+      <p>Robert Pattinson joins as Scytale and Anya Taylor-Joy as Alia; Jason Momoa returns as Hayt. The film's first shot, over Iceland, was the first one filmed, on the first take. In the Liwa Oasis about 600 people worked for 31 days. The scene below follows the novel, not the film.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Screenplay</dt><dd data-people>Denis Villeneuve, Brian K. Vaughan</dd></div>
+      <div><dt>Novel</dt><dd>Frank Herbert</dd></div>
+      <div><dt>Produced by</dt><dd data-people>Mary Parent, Cale Boyter, Denis Villeneuve, Tanya Lapointe</dd></div>
+      <div><dt>Starring</dt><dd data-people>Timothée Chalamet, Zendaya, Jason Momoa, Florence Pugh, Robert Pattinson, Anya Taylor-Joy, Javier Bardem, Rebecca Ferguson</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Linus Sandgren</dd></div>
+      <div><dt>Music</dt><dd data-people>Hans Zimmer</dd></div>
+      <div><dt>Editing</dt><dd data-people>Joe Walker</dd></div>
+      <div><dt>Production design</dt><dd data-people>Patrice Vermette</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="messiah"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“Yes. After that, it would become unhealthy.”</p><cite class="mono">Villeneuve in January 2025, asked whether this would be his last Dune</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>150</b><span>minutes</span></li>
+      <li><b data-roll>65</b><span>millimetre film, for most of it</span></li>
+      <li><b>$<i data-roll>349</i>M</b><span>worldwide by 28 December 2026</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ THE COMPANY ============ -->
+<section class="band ink company" id="company" data-sound="hush" data-label="The company">
+  <div class="scene co" data-scene="company" data-rest="1" style="--len:620vh">
+    <div class="stage">
+      <div class="co-head">
+        <div>
+          <p class="kicker mono">Directed by Denis Villeneuve, with</p>
+          <h2 class="co-h">The company he keeps</h2>
+        </div>
+        <p class="co-now"><b id="co-year">1998</b><span id="co-film">Un 32 août sur terre</span><i class="mono"><span id="co-n">0</span> regulars so far</i></p>
+      </div>
+      <p class="co-ghost" id="co-ghost" aria-hidden="true">Un 32 août sur terre</p>
+      <ol class="crew" id="crew"></ol>
+      <ol class="co-films mono" id="co-films" aria-hidden="true"></ol>
+      <p class="co-note mono">Everyone who worked on two films or more, counted from the credits on this page. Scroll to run the films; each block is one film.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FILMOGRAPHY ============ -->
+<section class="band paper films" id="films" data-sound="hush" data-label="Filmography">
+  <div class="wrap">
+    <p class="kicker mono">Filmography</p>
+    <h2 class="sect-h" data-words>Twelve films, end to end</h2>
+    <div class="tbl-wrap"><table class="tbl" id="tbl"><thead><tr><th>No.</th><th>Film</th><th>Year</th><th>Minutes</th><th>Photographed by</th><th>Budget</th><th>Worldwide</th><th>Oscars</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+    <p class="note mono">Worldwide grosses are Box Office Mojo's totals, rounded; its records for the four films made in Quebec are incomplete, so those are left out. Oscars are wins of nominations. <em>Dune: Part Three</em> was still in cinemas when this page was made: its gross is the total on 28 December 2026, and the nominations for its year had not been announced.</p>
+  </div>
+</section>
+
+<!-- ============ WHAT COMES NEXT ============ -->
+<section class="band ink next" id="next" data-sound="hush" data-label="What comes next">
+  <div class="wrap">
+    <p class="kicker mono">Not yet shot</p>
+    <h2 class="sect-h" data-words>What comes next</h2>
+    <ul class="next-list">
+      <li><b>James Bond</b><span>His next film. Amazon MGM Studios named him director on 25 June 2025 and Robert Pattinson as Bond on 16 November 2026. Steven Knight is writing it.</span></li>
+      <li><b>Nuclear War: A Scenario</b><span>From Annie Jacobsen's book, in development at Legendary since April 2024.</span></li>
+      <li><b>Rendezvous with Rama</b><span>Arthur C. Clarke's novel, announced in December 2021. In 2024 he said the screenplay was “slowly moving forward”.</span></li>
+      <li><b>Cleopatra</b><span>For Sony, with Krysty Wilson-Cairns writing.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CREDITS ============ -->
+<footer class="band ink credits-page" id="credits" data-sound="hush" data-label="Credits">
+  <div class="wrap">
+    <p class="end-word" data-fx="ls .5em .08em 0 .5 out | o 0 1 0 .3">Fin</p>
+    <div class="end-cols">
+      <div>
+        <p class="kicker mono">About this page</p>
+        <p>An unofficial tribute made by a fan. It is not affiliated with Denis Villeneuve or with any studio or distributor of his films. No film stills or posters are used: every scene here is drawn by your browser in code, and the sound is made there too. It is a sister page of <a href="https://ibrahimfneich.github.io/nolan-life/">Nolan Life</a>, and both owe their shape to <a href="https://kubrick.life/" target="_blank" rel="noopener">kubrick.life</a>.</p>
+        <p class="kicker mono end-gap">Privacy notice</p>
+        <p>This page keeps nothing on your device and counts no visits. Two companies see your address when you open it: GitHub, which hosts the page, and Google, which serves the three typefaces (Archivo, Newsreader and IBM Plex Mono, each under the SIL Open Font License).</p>
+        <button class="ver-btn mono" id="ver" type="button">Version</button>
+      </div>
+      <div>
+        <p class="kicker mono">Photographs</p>
+        <p>From Wikimedia Commons, resized, and shown here in black and white: <a href="https://commons.wikimedia.org/wiki/File:DVilleneuveRFH121024_(12_of_23)_(54061976489)_(cropped).jpg" target="_blank" rel="noopener">London, 2024</a> by Raph_PH, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Centrale_nucl%C3%A9aire_Gentilly.jpg" target="_blank" rel="noopener">Gentilly nuclear station, 2011</a> by Bouchecl, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Denis_Villeneuve_2013_TIFF.jpg" target="_blank" rel="noopener">Toronto, 2013</a> by Tabercil, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Denis_Villeneuve_by_Gage_Skidmore.jpg" target="_blank" rel="noopener">San Diego, 2017</a> by Gage Skidmore, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Denis_Villeneuve_Cannes_2018.jpg" target="_blank" rel="noopener">Cannes, 2018</a> by Georges Biard, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Denis_Villeneuve_at_the_Dune_Part_Three_fan_event,_Paris-03_(cropped).jpg" target="_blank" rel="noopener">Paris, 2026</a> by Elyot Boudart, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The resized copies carry the same licences.</p>
+      </div>
+      <div>
+        <p class="kicker mono">Sources</p>
+        <p>Wikipedia film and biography entries in English and French; The Canadian Encyclopedia; Box Office Mojo; the Academy Awards database; the National Film Board of Canada; Radio-Canada; American Cinematographer; interviews in The Hollywood Reporter, Rolling Stone, The Times, the Los Angeles Times, Interview, TheWrap and Sight and Sound; Amazon MGM Studios' announcements of 2025 and 2026. Film quotes are dialogue and title cards. The scene for <em>Dune: Part Three</em> follows Frank Herbert's novel <em>Dune Messiah</em>, not the film.</p>
+      </div>
+    </div>
+    <p class="mono end-k">Total running time of this tribute: however long you walked.</p>
+  </div>
+</footer>
+
+</main>
+
+<script src="scenes/core.js"></script>
+<script src="scenes/cover.js"></script>
+<script src="scenes/flats.js"></script>
+<script src="scenes/whirl.js"></script>
+<script src="scenes/sixth.js"></script>
+<script src="scenes/one.js"></script>
+<script src="scenes/maze.js"></script>
+<script src="scenes/web.js"></script>
+<script src="scenes/border.js"></script>
+<script src="scenes/shell.js"></script>
+<script src="scenes/baseline.js"></script>
+<script src="scenes/arrakis.js"></script>
+<script src="scenes/ride.js"></script>
+<script src="scenes/messiah.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
