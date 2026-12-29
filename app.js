@@ -75,8 +75,9 @@ menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closes
 
 // ---------- version and release notes ----------
 // Every change that ships raises VER and adds its note at the top of NOTES. tools/check.cjs fails when they disagree.
-const VER = '1.1.0';
+const VER = '1.2.0';
 const NOTES = [
+  ['1.2.0', '2026-12-29', ['Every film now closes on what happened around it: pictures, one story from the making, and its awards.', 'Two new parts about the man: Off the set, and Honours.']],
   ['1.1.0', '2026-12-29', ['Every film now opens on its own title, made from one idea in the film: a date that rolls over to the 32nd, a word that uncoils from a whirlpool, a maze under a torch, a sun going behind a moon.', 'The titles follow your scroll. With motion turned off, each one stands as a finished picture.']],
   ['1.0.0', '2026-12-28', ['First version: twelve films, each with its own scroll scene and its own sound.', 'A life in dates, the nine quiet years, the people he keeps working with, the filmography and what comes next.']],
 ];
