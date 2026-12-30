@@ -6,8 +6,8 @@
 // It opens the page three ways (1440 wide, a 390-wide phone, and 1440 wide with reduced motion), scrolls from top
 // to bottom, and fails if it finds: a page error, a file that did not load, a request to a host other than the two
 // font hosts, sideways scrolling, a broken picture, a scene that is not registered or that threw, a chapter whose
-// numbers are missing, a film title that is missing or wider than the screen, or release notes that do not match
-// the version. --shots also saves one picture per section
+// numbers are missing, a film title that is missing or wider than the screen, release notes that do not match
+// the version, or a cursor dot that does not follow the mouse. --shots also saves one picture per section
 // in dev/shots/ (dev/ is not in the repo).
 const fs = require('fs');
 const path = require('path');
@@ -39,6 +39,16 @@ const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
     page.on('request', (r) => { const u = r.url(); if (!u.startsWith(base) && !/^(data|blob):/.test(u) && !FONT_HOSTS.includes(new URL(u).host)) bad(`other host: ${new URL(u).host}`); });
     await page.goto(base, { waitUntil: 'load' });
     await page.waitForTimeout(1200);
+    // The cursor: with a mouse a dot follows it, swells on a button and hides the arrow. A phone has no dot.
+    if (tag === 'phone') { if (await page.evaluate(() => !!document.querySelector('.cur'))) bad('the cursor dot is drawn on a phone'); }
+    else {
+      const box = await page.locator('#menu-btn').boundingBox();
+      await page.mouse.move(box.x - 200, box.y + 200);
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.waitForTimeout(300);
+      const cur = await page.evaluate(() => { const d = document.querySelector('.cur-dot'); return d ? `${getComputedStyle(d).opacity} ${d.classList.contains('on')} ${getComputedStyle(document.body).cursor}` : 'missing'; });
+      if (cur !== '1 true none') bad(`cursor dot on the menu button: expected "1 true none" (shown, swollen, arrow hidden), got "${cur}"`);
+    }
     const ids = await page.evaluate(() => [...document.querySelectorAll('main > [id]')].map((s) => s.id));
     for (const id of ids) {
       await page.evaluate((i) => { const el = document.getElementById(i); const top = el.getBoundingClientRect().top + scrollY; scrollTo(0, top + Math.min(el.offsetHeight * .5, innerHeight * 1.6)); }, id);
