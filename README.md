@@ -28,7 +28,7 @@ Then open http://127.0.0.1:8110/.
 | `scenes/core.js` | The scene registry, the drawing kit, and the sound engine |
 | `scenes/cover.js` | The cover |
 | `scenes/<name>.js` | One file per film: its scroll scene and its sound |
-| `assets/` | Six photographs from Wikimedia Commons, credited at the foot of the page, and the maze drawn inside one film title |
+| `assets/` | Thirty-one photographs from Wikimedia Commons, credited at the foot of the page, and the maze drawn inside one film title |
 | `tools/` | Two checks that run the page in a hidden browser |
 
 The filmography table, the totals in the prologue and "the company he keeps" are not typed in: `app.js` works
@@ -82,7 +82,8 @@ The page shows its version at the foot, with a "what is new" sheet. Every change
 - No film stills, posters or music are used. The scenes are original drawings made by the browser, and the sound
   is synthesised there. The scene for *Dune: Part Three* follows Frank Herbert's novel *Dune Messiah*.
 - Photographs: Wikimedia Commons, each credited at the foot of the page with its author, its source and its
-  Creative Commons licence. The copies in `assets/` are resized and carry the same licences as their originals.
+  licence (Creative Commons, or public domain). The copies in `assets/` are resized and carry the same licences as
+  their originals.
 - The three typefaces (Archivo, Newsreader, IBM Plex Mono; SIL Open Font License) load from Google Fonts. The page
   stores nothing on the visitor's device and has no analytics.
 - There is no licence file: the code and text are not offered for reuse.
